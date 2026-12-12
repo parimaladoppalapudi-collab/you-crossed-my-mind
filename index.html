@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fde8ee">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="You Crossed My Mind ❤️">
+  <meta property="og:description" content="A little count of every time I thought of you.">
+  <title>You Crossed My Mind ❤️</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💗</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Dancing+Script:wght@600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Floating hearts are added here by JavaScript -->
+  <div id="hearts" aria-hidden="true"></div>
+
+  <main>
+    <header class="hero">
+      <p class="script">for someone special</p>
+      <h1>You crossed my mind...</h1>
+      <p id="total" class="total" aria-live="polite">–</p>
+      <p class="counting">And counting... ❤️</p>
+    </header>
+
+    <section class="stats" aria-label="Totals">
+      <div class="card stat">
+        <span id="rememberCount" class="stat-number">–</span>
+        <span>times I remembered you</span>
+      </div>
+      <div class="card stat">
+        <span id="missCount" class="stat-number">–</span>
+        <span>times I missed you</span>
+      </div>
+    </section>
+
+    <!-- Only shown after YOU sign in -->
+    <section id="controls" class="card controls" hidden>
+      <label for="note">A little note <span class="muted">(optional)</span></label>
+      <textarea id="note" maxlength="300" rows="3"
+        placeholder="I remembered you when I heard our favourite song."></textarea>
+      <label class="check">
+        <input type="checkbox" id="isPrivate">
+        <span>Keep this note just for me 🔒</span>
+      </label>
+      <div class="buttons">
+        <button type="button" class="btn btn-remember" data-kind="remember">❤️ I Remembered You</button>
+        <button type="button" class="btn btn-miss" data-kind="miss">🥺 I Miss You</button>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+
+    <section class="history" aria-labelledby="historyTitle">
+      <h2 id="historyTitle">Little moments</h2>
+      <ul id="historyList"></ul>
+      <p id="empty" class="muted center" hidden>No moments yet. The first one is waiting. 🌸</p>
+      <button type="button" id="moreBtn" class="link" hidden>Show older moments</button>
+    </section>
+
+    <footer>
+      <p class="script">made with love</p>
+      <button type="button" id="authBtn" class="link">Owner sign in</button>
+    </footer>
+  </main>
+
+  <dialog id="loginDialog">
+    <form id="loginForm">
+      <h2>Welcome back 💌</h2>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <p id="loginError" class="error" role="alert"></p>
+      <div class="buttons">
+        <button type="submit" class="btn btn-remember">Sign in</button>
+        <button type="button" id="cancelLogin" class="link">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Supabase library, then your settings, then the app. Keep this order. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
